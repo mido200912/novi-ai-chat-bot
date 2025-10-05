@@ -1,0 +1,223 @@
+/* ---------------------------------- */
+/* التعديلات العامة للهيكل */
+/* ---------------------------------- */
+body {
+  margin: 0;
+  overflow-x: hidden; /* منع التمرير الأفقي غير المرغوب فيه */
+}
+
+/* يمكنك نقل هذا إلى ملف CSS الرئيسي أو إلى App.css */
+.container {
+  display: flex;
+  height: 100vh;
+  background: linear-gradient(135deg, #1f1c2c 0%, #0c0b1a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.chatList-sidebar {
+  /* على الشاشات الكبيرة، ستكون مرئية كجزء من التخطيط */
+  width: 300px; /* العرض الافتراضي للقائمة الجانبية */
+  flex-shrink: 0; /* منعها من الانكماش */
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+  z-index: 50;
+  /* الخلفية هنا للقائمة الجانبية نفسها، وليس للعنصر .chatList بداخلها */
+  background-color: rgba(44, 41, 55, 0.5); /* خلفية شبه شفافة لتأثير Glassmorphism */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1); /* حد أيمن خفيف */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.main-content {
+  flex: 1; /* يأخذ بقية المساحة */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.header-mobile {
+  display: none; /* إخفاء الهيدر على الديسكتوب */
+  padding: 15px 20px;
+  background-color: rgba(44, 41, 55, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 2;
+}
+
+.hamburger-menu {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #e0e0e0;
+  cursor: pointer;
+  padding: 5px;
+  line-height: 1;
+}
+
+.chat-title-mobile {
+  font-weight: 600;
+  font-size: 1.2rem;
+  flex-grow: 1;
+  text-align: center;
+}
+
+/* ---------------------------------- */
+/* الـ chatList نفسه (بداخل chatList-sidebar) */
+/* ---------------------------------- */
+.chatList {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* تم إزالة Glassmorphism من هنا ليكون على .chatList-sidebar */
+}
+
+/* باقي كود .chatList كما هو من التعديل السابق */
+.chatList hr {
+  border: none;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  margin: 20px 0px;
+}
+
+.chatList .title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: #f0f0f0;
+}
+
+.chatList .list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  padding-right: 5px;
+}
+
+.chatList .list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatList .list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatList .list::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.chatList a {
+  padding: 12px 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.chatList a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+.chatList .upgrade {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  padding: 15px;
+  background-color: rgba(123, 104, 238, 0.7);
+  border-radius: 15px;
+  margin-top: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.chatList .upgrade:hover {
+  background-color: rgba(123, 104, 238, 0.9);
+  transform: translateY(-3px);
+}
+
+.chatList .upgrade img {
+  width: 28px;
+  height: 28px;
+  filter: brightness(1.3);
+}
+
+.chatList .upgrade .texts {
+  display: flex;
+  flex-direction: column;
+}
+
+.chatList .upgrade .texts span {
+  &:first-child {
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  &:last-child {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9em;
+  }
+}
+
+/* ---------------------------------- */
+/* Media Queries للتكيف مع الموبايل */
+/* ---------------------------------- */
+
+@media (max-width: 768px) {
+  .chatList-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    transform: translateX(-100%); /* إخفائها خارج الشاشة افتراضيًا */
+    background-color: rgba(44, 41, 55, 0.9);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+  }
+
+  .chatList-sidebar.open {
+    transform: translateX(0%);
+  }
+
+  .header-mobile {
+    display: flex; /* إظهار الهيدر على الموبايل */
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+  }
+  .overlay.active {
+    display: block;
+  }
+}
